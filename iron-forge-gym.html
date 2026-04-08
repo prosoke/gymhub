@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iron Forge Gym — Forge Your Strength</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================
+   CSS VARIABLES & RESET
+   ============================================ */
+:root {
+  --bg-primary: #0a0a0a;
+  --bg-secondary: #111111;
+  --bg-card: #161616;
+  --bg-card-hover: #1c1c1c;
+  --accent: #ff3a1a;
+  --accent-glow: rgba(255, 58, 26, 0.4);
+  --accent-secondary: #ff6b35;
+  --text-primary: #f0f0f0;
+  --text-secondary: #999999;
+  --text-muted: #555555;
+  --border: #222222;
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-heading: 'Oswald', sans-serif;
+  --font-body: 'Source Sans 3', sans-serif;
+  --transition: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --max-width: 1200px;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) var(--bg-secondary);
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+ul { list-style: none; }
+
+.container {
+  width: 90%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+/* ============================================
+   SECTION TITLES
+   ============================================ */
+.section-tag {
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  letter-spacing: 2px;
+  line-height: 1.05;
+  margin-bottom: 1rem;
+}
+
+.section-desc {
+  color: var(--text-secondary);
+  max-width: 560px;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.section-header { margin-bottom: 3.5rem; }
+.section-header.center { text-align: center; }
+.section-header.center .section-desc { margin: 0 auto; }
+
+section { padding: 6rem 0; }
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+@keyframes slideDown { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+
+/* ============================================
+   NAVBAR
+   ============================================ */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 1.2rem 0;
+  transition: background var(--transition), padding var(--transition), box-shadow var(--transition);
+}
+
+.navbar.scrolled {
+  background: rgba(10, 10, 10, 0.95);
+  backdrop-filter: blur(12px);
+  padding: 0.8rem 0;
+  box-shadow: 0 2px 30px rgba(0,0,0,0.5);
+}
+
+.navbar .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  letter-spacing: 3px;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo span { color: var(--accent); }
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+.nav-links a {
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  position: relative;
+  transition: color var(--transition);
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  transition: width var(--transition);
+}
+
+.nav-links a:hover { color: var(--text-primary); }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-cta {
+  font-family: var(--font-heading) !important;
+  background: var(--accent) !important;
+  color: #fff !important;
+  padding: 0.5rem 1.4rem;
+  border-radius: 2px;
+  font-weight: 600 !important;
+  transition: background var(--transition), box-shadow var(--transition) !important;
+}
+
+.nav-cta:hover {
+  background: #e0321a !important;
+  box-shadow: 0 0 20px var(--accent-glow) !important;
+}
+
+.nav-cta::after { display: none !important; }
+
+/* Mobile hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+.hamburger span {
+  width: 28px;
+  height: 2px;
+  background: var(--text-primary);
+  transition: var(--transition);
+}
+
+.hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+/* ============================================
+   HERO SECTION
+   ============================================ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(135deg, rgba(10,10,10,0.92) 0%, rgba(10,10,10,0.6) 50%, rgba(10,10,10,0.85) 100%),
+    url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600&q=80') center/cover no-repeat;
+}
+
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 200px;
+  background: linear-gradient(to top, var(--bg-primary), transparent);
+}
+
+.hero-noise {
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.hero .container {
+  position: relative;
+  z-index: 2;
+  padding: 8rem 0 4rem;
+}
+
+.hero-content { max-width: 720px; }
+
+.hero-tag {
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-tag::before {
+  content: '';
+  width: 40px;
+  height: 2px;
+  background: var(--accent);
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 9vw, 7.5rem);
+  line-height: 0.95;
+  letter-spacing: 3px;
+  margin-bottom: 1.5rem;
+}
+
+.hero-title .highlight {
+  color: var(--accent);
+  position: relative;
+}
+
+.hero-desc {
+  font-size: 1.15rem;
+  color: var(--text-secondary);
+  max-width: 480px;
+  margin-bottom: 2.5rem;
+  line-height: 1.75;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 1rem 2.4rem;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #e0321a;
+  box-shadow: 0 0 30px var(--accent-glow);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+
+.btn-outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ============================================
+   STATS BAR
+   ============================================ */
+.stats-bar {
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 3rem 0;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  text-align: center;
+}
+
+.stat-item .stat-number {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: 0.3rem;
+}
+
+.stat-item .stat-label {
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ============================================
+   ABOUT SECTION
+   ============================================ */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.about-image {
+  position: relative;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+}
+
+.about-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(20%);
+  transition: filter var(--transition);
+}
+
+.about-image:hover img { filter: grayscale(0%); }
+
+.about-image::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 50%;
+  height: 50%;
+  border-right: 3px solid var(--accent);
+  border-bottom: 3px solid var(--accent);
+  pointer-events: none;
+}
+
+.about-text .section-desc { margin-bottom: 2rem; }
+
+.about-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  margin-top: 2rem;
+}
+
+.about-feature {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.about-feature::before {
+  content: '◆';
+  color: var(--accent);
+  font-size: 0.6rem;
+}
+
+/* ============================================
+   SERVICES SECTION
+   ============================================ */
+#services { background: var(--bg-secondary); }
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.service-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 2.5rem 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: all var(--transition);
+  cursor: default;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition);
+}
+
+.service-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+}
+
+.service-card:hover::before { transform: scaleX(1); }
+
+.service-icon {
+  font-size: 2.4rem;
+  margin-bottom: 1.5rem;
+  display: block;
+}
+
+.service-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  letter-spacing: 2px;
+  margin-bottom: 0.8rem;
+}
+
+.service-card p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+/* ============================================
+   PRICING SECTION
+   ============================================ */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.pricing-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 3rem 2.5rem;
+  position: relative;
+  transition: all var(--transition);
+}
+
+.pricing-card.featured {
+  border-color: var(--accent);
+  transform: scale(1.03);
+}
+
+.pricing-card.featured::before {
+  content: 'MOST POPULAR';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  text-align: center;
+  padding: 0.5rem;
+}
+
+.pricing-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+}
+
+.pricing-name {
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.pricing-price {
+  font-family: var(--font-display);
+  font-size: 4rem;
+  line-height: 1;
+  margin-bottom: 0.3rem;
+}
+
+.pricing-price span {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+}
+
+.pricing-period {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+}
+
+.pricing-features {
+  margin-bottom: 2.5rem;
+}
+
+.pricing-features li {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.pricing-features li::before {
+  content: '✓';
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.pricing-card .btn { width: 100%; text-align: center; display: block; }
+
+/* ============================================
+   SCHEDULE SECTION
+   ============================================ */
+#schedule { background: var(--bg-secondary); }
+
+.schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow-x: auto;
+  display: block;
+}
+
+.schedule-table thead th {
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 1rem;
+  color: var(--accent);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  text-align: center;
+  position: sticky;
+  top: 0;
+}
+
+.schedule-table tbody td {
+  padding: 0.9rem;
+  border: 1px solid var(--border);
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  background: var(--bg-primary);
+  vertical-align: top;
+  min-width: 120px;
+  transition: background var(--transition);
+}
+
+.schedule-table tbody td:hover { background: var(--bg-card-hover); }
+
+.schedule-table .class-name {
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  color: var(--text-primary);
+  display: block;
+}
+
+.schedule-table .class-time {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.schedule-table .time-col {
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  color: var(--accent);
+  background: var(--bg-card);
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+/* ============================================
+   TRAINERS SECTION
+   ============================================ */
+.trainers-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.trainer-card {
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+  group: trainer;
+}
+
+.trainer-image {
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  position: relative;
+}
+
+.trainer-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(40%);
+  transition: all 0.5s ease;
+}
+
+.trainer-card:hover .trainer-image img {
+  filter: grayscale(0%);
+  transform: scale(1.05);
+}
+
+.trainer-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 2rem 1.5rem 1.5rem;
+  background: linear-gradient(to top, rgba(10,10,10,0.95) 0%, transparent 100%);
+}
+
+.trainer-name {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: 2px;
+}
+
+.trainer-role {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.trainer-bio {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-top: none;
+  padding: 1.2rem 1.5rem;
+}
+
+.trainer-bio p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* ============================================
+   TESTIMONIALS SECTION
+   ============================================ */
+#testimonials { background: var(--bg-secondary); }
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.testimonial-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 2.5rem 2rem;
+  position: relative;
+  transition: all var(--transition);
+}
+
+.testimonial-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+}
+
+.testimonial-card::before {
+  content: '"';
+  font-family: var(--font-display);
+  font-size: 5rem;
+  line-height: 1;
+  color: var(--accent);
+  opacity: 0.2;
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+}
+
+.testimonial-text {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.75;
+  margin-bottom: 1.5rem;
+  font-style: italic;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.testimonial-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--accent);
+}
+
+.testimonial-name {
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+
+.testimonial-role {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ============================================
+   CONTACT SECTION
+   ============================================ */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+}
+
+.contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+
+.form-group { position: relative; }
+
+.form-group label {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.4rem;
+  display: block;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  transition: border-color var(--transition);
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: var(--accent);
+}
+
+.form-group textarea { resize: vertical; min-height: 120px; }
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+}
+
+.contact-map {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.contact-map iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+  border: 0;
+  filter: grayscale(80%) invert(92%) contrast(85%);
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.contact-info-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.contact-info-icon {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.contact-info-text strong {
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 0.15rem;
+}
+
+.contact-info-text span {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.footer {
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border);
+  padding: 4rem 0 2rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+
+.footer-brand .logo { margin-bottom: 1rem; }
+
+.footer-brand p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  max-width: 300px;
+}
+
+.footer-col h4 {
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 1.2rem;
+}
+
+.footer-col li { margin-bottom: 0.6rem; }
+
+.footer-col a {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  transition: color var(--transition);
+}
+
+.footer-col a:hover { color: var(--accent); }
+
+.social-links {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: 1.5rem;
+}
+
+.social-link {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  transition: all var(--transition);
+}
+
+.social-link:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--border);
+  padding-top: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+/* ============================================
+   MOBILE RESPONSIVE
+   ============================================ */
+@media (max-width: 1024px) {
+  .services-grid, .trainers-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+}
+
+@media (max-width: 768px) {
+  section { padding: 4rem 0; }
+
+  .hamburger { display: flex; }
+
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 80%;
+    max-width: 320px;
+    height: 100vh;
+    background: var(--bg-secondary);
+    flex-direction: column;
+    justify-content: center;
+    padding: 2rem;
+    gap: 1.5rem;
+    transition: right 0.4s ease;
+    border-left: 1px solid var(--border);
+  }
+
+  .nav-links.active { right: 0; }
+
+  .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .about-image { max-height: 400px; }
+  .services-grid { grid-template-columns: 1fr; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .pricing-card.featured { transform: none; }
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .trainers-grid { grid-template-columns: repeat(2, 1fr); }
+  .contact-grid { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+  .form-row { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .trainers-grid { grid-template-columns: 1fr; }
+  .hero-title { font-size: 3rem; }
+  .hero-btns { flex-direction: column; }
+  .btn { text-align: center; }
+}
+
+/* ============================================
+   BACK TO TOP BUTTON
+   ============================================ */
+.back-to-top {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 48px;
+  height: 48px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: all var(--transition);
+  z-index: 99;
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.back-to-top:hover {
+  background: #e0321a;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 20px var(--accent-glow);
+}
+
+/* Form success message */
+.form-success {
+  background: rgba(255, 58, 26, 0.1);
+  border: 1px solid var(--accent);
+  padding: 1rem;
+  text-align: center;
+  color: var(--accent);
+  font-family: var(--font-heading);
+  letter-spacing: 1px;
+  display: none;
+}
+
+.form-success.show { display: block; }
+</style>
+</head>
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <a href="#" class="logo">IRON <span>FORGE</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#schedule">Schedule</a></li>
+      <li><a href="#trainers">Trainers</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#pricing" class="nav-cta">Join Now</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ========== HERO ========== -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-noise"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-tag">Established 2012</div>
+      <h1 class="hero-title">
+        FORGE YOUR<br><span class="highlight">STRENGTH</span>
+      </h1>
+      <p class="hero-desc">
+        Where raw dedication meets world-class training. Push boundaries, break limits, and build the strongest version of yourself.
+      </p>
+      <div class="hero-btns">
+        <a href="#pricing" class="btn btn-primary">Join Now</a>
+        <a href="#about" class="btn btn-outline">Explore More</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== STATS BAR ========== -->
+<div class="stats-bar">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <div class="stat-number" data-target="5200">0</div>
+        <div class="stat-label">Active Members</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-1">
+        <div class="stat-number" data-target="14">0</div>
+        <div class="stat-label">Years Strong</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-2">
+        <div class="stat-number" data-target="32">0</div>
+        <div class="stat-label">Expert Trainers</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-3">
+        <div class="stat-number" data-target="48">0</div>
+        <div class="stat-label">Weekly Classes</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== ABOUT ========== -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image reveal">
+        <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=800&q=80" alt="Iron Forge Gym interior">
+      </div>
+      <div class="about-text">
+        <div class="section-header reveal">
+          <span class="section-tag">Who We Are</span>
+          <h2 class="section-title">BUILT ON GRIT.<br>DRIVEN BY RESULTS.</h2>
+        </div>
+        <p class="section-desc reveal reveal-delay-1">
+          Iron Forge Gym was founded with one mission: to create a space where serious athletes and everyday warriors can push past their limits. Our 25,000 sq ft facility houses cutting-edge equipment, elite coaching, and a community that holds you accountable.
+        </p>
+        <p class="section-desc reveal reveal-delay-2" style="margin-top:1rem">
+          We don't believe in shortcuts. Every rep matters. Every set counts. Whether you're training for competition or just getting started, Iron Forge is where transformation happens.
+        </p>
+        <div class="about-features reveal reveal-delay-3">
+          <div class="about-feature">24/7 Access</div>
+          <div class="about-feature">Pro Equipment</div>
+          <div class="about-feature">Recovery Zone</div>
+          <div class="about-feature">Nutrition Bar</div>
+          <div class="about-feature">Sauna & Steam</div>
+          <div class="about-feature">Free Parking</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SERVICES ========== -->
+<section id="services">
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-tag">What We Offer</span>
+      <h2 class="section-title">OUR SERVICES</h2>
+      <p class="section-desc">Everything you need under one roof to sculpt the body and mindset you've been chasing.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <span class="service-icon">🏋️</span>
+        <h3>WEIGHT TRAINING</h3>
+        <p>Olympic platforms, power racks, free weights from 5–150 lbs, and dedicated lifting zones designed for serious strength work.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <span class="service-icon">🫀</span>
+        <h3>CARDIO ZONE</h3>
+        <p>State-of-the-art treadmills, rowers, assault bikes, and stair climbers — everything to keep your heart rate up and your endurance sharp.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <span class="service-icon">🎯</span>
+        <h3>PERSONAL TRAINING</h3>
+        <p>One-on-one sessions with certified coaches who build customized programs around your body type, goals, and timeline.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-3">
+        <span class="service-icon">👥</span>
+        <h3>GROUP CLASSES</h3>
+        <p>From HIIT to yoga, spinning to kickboxing — high-energy group sessions that push you harder than you'd push yourself.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PRICING ========== -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-tag">Membership Plans</span>
+      <h2 class="section-title">CHOOSE YOUR PATH</h2>
+      <p class="section-desc">No hidden fees. No long-term contracts. Just commitment to your goals.</p>
+    </div>
+    <div class="pricing-grid">
+      <!-- Basic -->
+      <div class="pricing-card reveal">
+        <div class="pricing-name">Basic</div>
+        <div class="pricing-price"><span>₹</span>1,999<span></span></div>
+        <div class="pricing-period">per month</div>
+        <ul class="pricing-features">
+          <li>Full gym access (6AM–10PM)</li>
+          <li>Basic cardio & weights</li>
+          <li>Locker room access</li>
+          <li>Free WiFi</li>
+          <li>1 fitness assessment</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline">Get Started</a>
+      </div>
+      <!-- Pro -->
+      <div class="pricing-card featured reveal reveal-delay-1">
+        <div class="pricing-name">Pro</div>
+        <div class="pricing-price"><span>₹</span>3,999<span></span></div>
+        <div class="pricing-period">per month</div>
+        <ul class="pricing-features">
+          <li>24/7 unlimited access</li>
+          <li>All group classes included</li>
+          <li>Sauna & recovery zone</li>
+          <li>Monthly body composition scan</li>
+          <li>Nutrition consultation</li>
+          <li>Guest passes (2/month)</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary">Get Started</a>
+      </div>
+      <!-- Elite -->
+      <div class="pricing-card reveal reveal-delay-2">
+        <div class="pricing-name">Elite</div>
+        <div class="pricing-price"><span>₹</span>6,999<span></span></div>
+        <div class="pricing-period">per month</div>
+        <ul class="pricing-features">
+          <li>Everything in Pro</li>
+          <li>4 personal training sessions</li>
+          <li>Custom meal plan</li>
+          <li>Priority class booking</li>
+          <li>Exclusive member events</li>
+          <li>Branded merchandise kit</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline">Get Started</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SCHEDULE ========== -->
+<section id="schedule">
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-tag">Weekly Timetable</span>
+      <h2 class="section-title">CLASS SCHEDULE</h2>
+      <p class="section-desc">Find a class that fits your routine. Drop in anytime — no reservation needed for most sessions.</p>
+    </div>
+    <div style="overflow-x:auto;" class="reveal">
+      <table class="schedule-table">
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Monday</th>
+            <th>Tuesday</th>
+            <th>Wednesday</th>
+            <th>Thursday</th>
+            <th>Friday</th>
+            <th>Saturday</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="time-col">6:00 AM</td>
+            <td><span class="class-name">HIIT Burn</span><span class="class-time">Coach Arjun</span></td>
+            <td><span class="class-name">Yoga Flow</span><span class="class-time">Coach Meera</span></td>
+            <td><span class="class-name">HIIT Burn</span><span class="class-time">Coach Arjun</span></td>
+            <td><span class="class-name">Yoga Flow</span><span class="class-time">Coach Meera</span></td>
+            <td><span class="class-name">HIIT Burn</span><span class="class-time">Coach Arjun</span></td>
+            <td><span class="class-name">Open Gym</span><span class="class-time">—</span></td>
+          </tr>
+          <tr>
+            <td class="time-col">8:00 AM</td>
+            <td><span class="class-name">Spin Class</span><span class="class-time">Coach Priya</span></td>
+            <td><span class="class-name">Strength</span><span class="class-time">Coach Vikram</span></td>
+            <td><span class="class-name">Spin Class</span><span class="class-time">Coach Priya</span></td>
+            <td><span class="class-name">Strength</span><span class="class-time">Coach Vikram</span></td>
+            <td><span class="class-name">Spin Class</span><span class="class-time">Coach Priya</span></td>
+            <td><span class="class-name">CrossFit</span><span class="class-time">Coach Arjun</span></td>
+          </tr>
+          <tr>
+            <td class="time-col">10:00 AM</td>
+            <td><span class="class-name">Pilates</span><span class="class-time">Coach Meera</span></td>
+            <td><span class="class-name">Kickboxing</span><span class="class-time">Coach Vikram</span></td>
+            <td><span class="class-name">Pilates</span><span class="class-time">Coach Meera</span></td>
+            <td><span class="class-name">Kickboxing</span><span class="class-time">Coach Vikram</span></td>
+            <td><span class="class-name">Pilates</span><span class="class-time">Coach Meera</span></td>
+            <td><span class="class-name">Yoga Flow</span><span class="class-time">Coach Meera</span></td>
+          </tr>
+          <tr>
+            <td class="time-col">5:00 PM</td>
+            <td><span class="class-name">CrossFit</span><span class="class-time">Coach Arjun</span></td>
+            <td><span class="class-name">Zumba</span><span class="class-time">Coach Priya</span></td>
+            <td><span class="class-name">CrossFit</span><span class="class-time">Coach Arjun</span></td>
+            <td><span class="class-name">Zumba</span><span class="class-time">Coach Priya</span></td>
+            <td><span class="class-name">CrossFit</span><span class="class-time">Coach Arjun</span></td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td class="time-col">7:00 PM</td>
+            <td><span class="class-name">Strength</span><span class="class-time">Coach Vikram</span></td>
+            <td><span class="class-name">HIIT Burn</span><span class="class-time">Coach Arjun</span></td>
+            <td><span class="class-name">Strength</span><span class="class-time">Coach Vikram</span></td>
+            <td><span class="class-name">HIIT Burn</span><span class="class-time">Coach Arjun</span></td>
+            <td><span class="class-name">Open Gym</span><span class="class-time">—</span></td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TRAINERS ========== -->
+<section id="trainers">
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-tag">Meet The Team</span>
+      <h2 class="section-title">OUR TRAINERS</h2>
+      <p class="section-desc">Certified professionals who've been in the trenches. They train hard so they can train you harder.</p>
+    </div>
+    <div class="trainers-grid">
+      <div class="trainer-card reveal">
+        <div class="trainer-image">
+          <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=600&q=80" alt="Coach Arjun">
+          <div class="trainer-overlay">
+            <div class="trainer-name">ARJUN MEHTA</div>
+            <div class="trainer-role">Head Coach / CrossFit</div>
+          </div>
+        </div>
+        <div class="trainer-bio"><p>12+ years of strength & conditioning. Former national-level powerlifter with a passion for pushing limits.</p></div>
+      </div>
+      <div class="trainer-card reveal reveal-delay-1">
+        <div class="trainer-image">
+          <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=600&q=80" alt="Coach Meera">
+          <div class="trainer-overlay">
+            <div class="trainer-name">MEERA SHARMA</div>
+            <div class="trainer-role">Yoga & Pilates</div>
+          </div>
+        </div>
+        <div class="trainer-bio"><p>Certified RYT-500 yoga instructor specializing in mobility, recovery, and mindful movement for athletes.</p></div>
+      </div>
+      <div class="trainer-card reveal reveal-delay-2">
+        <div class="trainer-image">
+          <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=600&q=80" alt="Coach Vikram">
+          <div class="trainer-overlay">
+            <div class="trainer-name">VIKRAM SINGH</div>
+            <div class="trainer-role">Strength & Combat</div>
+          </div>
+        </div>
+        <div class="trainer-bio"><p>Ex-military fitness instructor. Specializes in functional training, kickboxing, and tactical strength programs.</p></div>
+      </div>
+      <div class="trainer-card reveal reveal-delay-3">
+        <div class="trainer-image">
+          <img src="https://images.unsplash.com/photo-1518310383802-640c2de311b2?w=600&q=80" alt="Coach Priya">
+          <div class="trainer-overlay">
+            <div class="trainer-name">PRIYA NAIR</div>
+            <div class="trainer-role">Cardio & Dance Fitness</div>
+          </div>
+        </div>
+        <div class="trainer-bio"><p>Certified spin and Zumba instructor bringing infectious energy and rhythm to every session she leads.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TESTIMONIALS ========== -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-tag">Member Stories</span>
+      <h2 class="section-title">WHAT THEY SAY</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <p class="testimonial-text">"Iron Forge changed my life. I walked in 30 kgs overweight and walked out 8 months later with abs I didn't think were possible. The trainers don't just coach — they care."</p>
+        <div class="testimonial-author">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Rahul" class="testimonial-avatar">
+          <div>
+            <div class="testimonial-name">Rahul Desai</div>
+            <div class="testimonial-role">Member since 2021</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-1">
+        <p class="testimonial-text">"The group classes are absolutely addictive. The energy in the room at 6 AM is unreal. I've never been a morning person, but Iron Forge made me one."</p>
+        <div class="testimonial-author">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Sneha" class="testimonial-avatar">
+          <div>
+            <div class="testimonial-name">Sneha Kulkarni</div>
+            <div class="testimonial-role">Member since 2022</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-2">
+        <p class="testimonial-text">"Best gym in the city, hands down. Clean, well-maintained, no ego — just people working hard. The Elite plan with personal training is worth every rupee."</p>
+        <div class="testimonial-author">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80" alt="Amir" class="testimonial-avatar">
+          <div>
+            <div class="testimonial-name">Amir Khan</div>
+            <div class="testimonial-role">Member since 2020</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CONTACT ========== -->
+<section id="contact">
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-tag">Get In Touch</span>
+      <h2 class="section-title">CONTACT US</h2>
+      <p class="section-desc">Ready to start? Drop us a message or walk in for a free tour of the facility.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="contact-info">
+          <div class="contact-info-item">
+            <div class="contact-info-icon">📍</div>
+            <div class="contact-info-text">
+              <strong>Location</strong>
+              <span>42 MG Road, Indiranagar, Bengaluru 560038</span>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">📞</div>
+            <div class="contact-info-text">
+              <strong>Phone</strong>
+              <span>+91 98765 43210</span>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">✉️</div>
+            <div class="contact-info-text">
+              <strong>Email</strong>
+              <span>hello@ironforgegym.in</span>
+            </div>
+          </div>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" placeholder="John Doe" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" placeholder="john@example.com" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" placeholder="+91 xxxxxxxxxx">
+          </div>
+          <div class="form-group">
+            <label for="plan">Interested Plan</label>
+            <select id="plan">
+              <option value="">Select a plan</option>
+              <option>Basic — ₹1,999/mo</option>
+              <option>Pro — ₹3,999/mo</option>
+              <option>Elite — ₹6,999/mo</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" placeholder="Tell us about your goals..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+          <div class="form-success" id="formSuccess">Message sent! We'll get back to you within 24 hours. 🔥</div>
+        </form>
+      </div>
+      <div class="contact-map reveal reveal-delay-1">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.0100071498986!2d77.63802197507825!3d12.971598587347024!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae168e58e7b5df%3A0x84e00e4909247b6e!2sIndiranagar%2C%20Bengaluru%2C%20Karnataka!5e0!3m2!1sen!2sin!4v1690000000000!5m2!1sen!2sin" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">IRON <span>FORGE</span></div>
+        <p>Bengaluru's premier strength and conditioning facility. Open 24/7 for members who never quit.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Instagram">📷</a>
+          <a href="#" class="social-link" aria-label="YouTube">▶️</a>
+          <a href="#" class="social-link" aria-label="Twitter">🐦</a>
+          <a href="#" class="social-link" aria-label="Facebook">📘</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#schedule">Schedule</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Programs</h4>
+        <ul>
+          <li><a href="#">Weight Training</a></li>
+          <li><a href="#">Personal Training</a></li>
+          <li><a href="#">Group Classes</a></li>
+          <li><a href="#">Nutrition Plans</a></li>
+          <li><a href="#">Corporate Wellness</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Hours</h4>
+        <ul>
+          <li><a href="#">Mon–Fri: 24 Hours</a></li>
+          <li><a href="#">Saturday: 5AM–10PM</a></li>
+          <li><a href="#">Sunday: 6AM–8PM</a></li>
+          <li><a href="#">Holidays: 7AM–2PM</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Iron Forge Gym. All rights reserved.</span>
+      <span>Forged in Bengaluru 🔥</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ========== BACK TO TOP ========== -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+<!-- ========== JAVASCRIPT ========== -->
+<script>
+/* ============================================
+   NAVBAR: Scroll effect & mobile toggle
+   ============================================ */
+const navbar = document.getElementById('navbar');
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('active');
+  navLinks.classList.toggle('active');
+});
+
+// Close mobile nav on link click
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    hamburger.classList.remove('active');
+    navLinks.classList.remove('active');
+  });
+});
+
+/* ============================================
+   SCROLL REVEAL ANIMATION
+   ============================================ */
+const revealElements = document.querySelectorAll('.reveal');
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.15 });
+
+revealElements.forEach(el => revealObserver.observe(el));
+
+/* ============================================
+   ANIMATED COUNTERS
+   ============================================ */
+const counters = document.querySelectorAll('.stat-number[data-target]');
+let countersDone = false;
+
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting && !countersDone) {
+      countersDone = true;
+      counters.forEach(counter => {
+        const target = +counter.getAttribute('data-target');
+        const duration = 2000;
+        const start = performance.now();
+
+        function updateCounter(now) {
+          const elapsed = now - start;
+          const progress = Math.min(elapsed / duration, 1);
+          // Ease out quad
+          const eased = 1 - (1 - progress) * (1 - progress);
+          counter.textContent = Math.floor(eased * target).toLocaleString();
+          if (progress < 1) requestAnimationFrame(updateCounter);
+          else counter.textContent = target.toLocaleString() + '+';
+        }
+        requestAnimationFrame(updateCounter);
+      });
+    }
+  });
+}, { threshold: 0.5 });
+
+if (counters.length) counterObserver.observe(counters[0]);
+
+/* ============================================
+   CONTACT FORM (UI only)
+   ============================================ */
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  document.getElementById('formSuccess').classList.add('show');
+  this.reset();
+  setTimeout(() => {
+    document.getElementById('formSuccess').classList.remove('show');
+  }, 4000);
+});
+
+/* ============================================
+   BACK TO TOP BUTTON
+   ============================================ */
+const backToTop = document.getElementById('backToTop');
+
+window.addEventListener('scroll', () => {
+  backToTop.classList.toggle('visible', window.scrollY > 600);
+});
+
+backToTop.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+</script>
+</body>
+</html>
